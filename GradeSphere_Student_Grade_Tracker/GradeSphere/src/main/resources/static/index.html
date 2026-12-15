@@ -1,0 +1,286 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GradeSphere | Academic insights</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+<div class="shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <b>GradeSphere</b>
+                <small>ACADEMIC PORTAL</small>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <button class="nav active" id="navHome">◈ &nbsp; Overview</button>
+        <button class="nav" id="navStudents">▤ &nbsp; Students</button>
+
+        <div class="side-bottom">
+            <div class="help">
+                ✦ <b>Academic excellence</b>
+                <p>Track progress. Celebrate growth.</p>
+            </div>
+            <small>GRADESPHERE · 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <span class="eyebrow">STUDENT PERFORMANCE / OVERVIEW</span>
+                <h1 id="pageTitle">Academic overview</h1>
+                <p class="muted">A clearer view of every achievement.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="status-dot"></span>
+                <span>Live workspace</span>
+                <button class="avatar" id="logoutBtn" title="Sign out">GS</button>
+            </div>
+        </header>
+
+        <section id="loginView" class="login-wrap">
+
+            <div class="login-card">
+                <div class="login-mark">G</div>
+
+                <span class="eyebrow">WELCOME TO GRADESPHERE</span>
+
+                <h2>Your academic journey,<br><em>beautifully tracked.</em></h2>
+
+                <p class="muted">Choose your secure portal to continue.</p>
+
+                <div class="tabs">
+                    <button class="tab selected" data-tab="student">Student</button>
+                    <button class="tab" data-tab="staff">Staff</button>
+                </div>
+
+                <form id="studentForm">
+                    <label>Full name</label>
+                    <input id="studentName" required placeholder="Enter your full name">
+
+                    <label>Register number</label>
+                    <input id="studentReg" required placeholder="e.g. 23CS001">
+
+                    <button class="primary wide">
+                        Sign in as student <span>→</span>
+                    </button>
+                </form>
+
+                <form id="staffForm" class="hidden">
+                    <label>Staff username</label>
+                    <input id="staffUser" required value="staff">
+
+                    <label>Password</label>
+                    <input id="staffPass" type="password" required placeholder="Enter staff password">
+
+                    <button class="primary wide">
+                        Access staff dashboard <span>→</span>
+                    </button>
+                </form>
+
+                <p id="loginMsg" class="message"></p>
+                <small class="fine">Your results are available only to your account.</small>
+            </div>
+
+            <div class="login-art">
+                <div class="orb orb1"></div>
+                <div class="orb orb2"></div>
+
+                <div class="art-content">
+                    <span class="pill">✦ &nbsp; YOUR PROGRESS, IN FOCUS</span>
+
+                    <h2>Small steps.<br><em>Remarkable results.</em></h2>
+
+                    <p>Make every mark count with meaningful academic insights.</p>
+
+                    <div class="mini-stats">
+                        <div><b>01</b><small>Track results</small></div>
+                        <div><b>02</b><small>See progress</small></div>
+                        <div><b>03</b><small>Reach goals</small></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="dashboardView" class="hidden">
+
+            <div id="studentWelcome" class="welcome hidden"></div>
+
+            <div id="kpis" class="kpis"></div>
+
+            <!-- STAFF STUDENT DIRECTORY -->
+            <div id="staffTools" class="panel hidden">
+
+                <div class="panel-head">
+                    <div>
+                        <span class="eyebrow">STUDENT DIRECTORY</span>
+                        <h2>Manage students</h2>
+                    </div>
+
+                    <button class="primary" id="addBtn">＋ Add student</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>STUDENT</th>
+                                <th>REGISTER NO.</th>
+                                <th>DEPARTMENT</th>
+                                <th>YEAR</th>
+                                <th>MARK 1</th>
+                                <th>MARK 2</th>
+                                <th>MARK 3</th>
+                                <th>MARK 4</th>
+                                <th>MARK 5</th>
+                                <th>MARK 6</th>
+                                <th>TOTAL / 600</th>
+                                <th>AVERAGE</th>
+                                <th>GRADE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentRows"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- STUDENT RESULTS -->
+            <div id="studentResult" class="hidden"></div>
+
+            <!-- LEADERBOARD -->
+            <div id="leaderboard" class="panel hidden">
+
+                <div class="panel-head">
+                    <div>
+                        <span class="eyebrow">TOP PERFORMERS</span>
+                        <h2>Class leaderboard</h2>
+                    </div>
+
+                    <span class="pill light">Updated automatically</span>
+                </div>
+
+                <!-- Overall top cards -->
+                <div id="topThree" class="top-three"></div>
+
+                <!-- Department and year wise top 3 -->
+                <div class="panel-head" style="margin-top:28px">
+                    <div>
+                        <span class="eyebrow">ACADEMIC RANKINGS</span>
+                        <h2>Department & Year-wise Top 3</h2>
+                    </div>
+                </div>
+
+                <div id="departmentRankings"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div id="modal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <div class="panel-head">
+            <div>
+                <span class="eyebrow">STUDENT DETAILS</span>
+                <h2 id="modalTitle">Add student</h2>
+            </div>
+
+            <button class="icon-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="studentFormEdit" class="form-grid">
+
+            <input type="hidden" id="editId">
+
+            <div class="full">
+                <label>Full name</label>
+                <input id="fName" required maxlength="120">
+            </div>
+
+            <div>
+                <label>Register number</label>
+                <input id="fReg" required maxlength="40">
+            </div>
+
+            <div>
+                <label>Department</label>
+                <input id="fDept" required placeholder="CSE">
+            </div>
+
+            <div>
+                <label>Academic year</label>
+                <select id="fYear" required>
+                    <option value="">Select year</option>
+                    <option value="I Year">1st Year</option>
+                    <option value="II Year">2nd Year</option>
+                    <option value="III Year">3rd Year</option>
+                    <option value="IV Year">4th Year</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Mark 1</label>
+                <input id="fM1" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Mark 2</label>
+                <input id="fM2" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Mark 3</label>
+                <input id="fM3" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Mark 4</label>
+                <input id="fM4" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Mark 5</label>
+                <input id="fM5" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Mark 6</label>
+                <input id="fM6" type="number" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div class="full">
+                <button class="primary wide">Save student record</button>
+            </div>
+
+        </form>
+
+        <p id="formMsg" class="message"></p>
+
+    </div>
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
